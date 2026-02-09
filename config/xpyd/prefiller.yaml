@@ -1,0 +1,17 @@
+# LMCache Prefiller Configuration (xP yD - Multi-Instance)
+#
+# Same as 1p1d prefiller config. Each prefiller instance uses this config
+# and sends KV caches to one of the available decoders.
+
+local_cpu: False
+
+enable_pd: True
+transfer_channel: "nixl"
+pd_role: "sender"
+pd_proxy_host: "localhost"
+pd_proxy_port: 7500
+
+# NIXL buffer size in bytes (1 GB per prefiller)
+pd_buffer_size: 1073741824
+pd_buffer_device: "cuda"
+nixl_backends: [UCX]

@@ -1,0 +1,29 @@
+# LMCache Prefiller Configuration (1 Prefiller, 1 Decoder)
+#
+# The prefiller computes KV caches for incoming prompts and sends them
+# to the decoder via NIXL (NVIDIA Inference Extension Library).
+
+# Disable CPU-side caching (KV caches are transferred directly via NIXL)
+local_cpu: False
+
+# Enable prefill-decode disaggregation mode
+enable_pd: True
+
+# Use NIXL for high-performance KV cache transfer
+transfer_channel: "nixl"
+
+# Prefiller acts as the KV cache sender
+pd_role: "sender"
+
+# Proxy server address for ZMQ notifications
+pd_proxy_host: "localhost"
+pd_proxy_port: 7500
+
+# NIXL buffer size in bytes (1 GB)
+pd_buffer_size: 1073741824
+
+# Allocate NIXL buffer on GPU
+pd_buffer_device: "cuda"
+
+# Use UCX as the NIXL backend (supports cuda_ipc, cuda_copy, tcp)
+nixl_backends: [UCX]

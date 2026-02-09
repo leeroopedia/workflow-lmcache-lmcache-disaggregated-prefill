@@ -1,0 +1,30 @@
+# LMCache Decoder Configuration (1 Prefiller, 1 Decoder)
+#
+# The decoder receives pre-computed KV caches from the prefiller via NIXL
+# and generates output tokens.
+
+# Disable CPU-side caching (KV caches arrive via NIXL)
+local_cpu: False
+
+# Enable prefill-decode disaggregation mode
+enable_pd: True
+
+# Use NIXL for high-performance KV cache transfer
+transfer_channel: "nixl"
+
+# Decoder acts as the KV cache receiver
+pd_role: "receiver"
+
+# Peer (prefiller) connection details
+pd_peer_host: "localhost"
+pd_peer_init_port: 7300
+pd_peer_alloc_port: 7400
+
+# NIXL buffer size in bytes (2 GB - larger than prefiller for accumulation)
+pd_buffer_size: 2147483648
+
+# Allocate NIXL buffer on GPU
+pd_buffer_device: "cuda"
+
+# Use UCX as the NIXL backend (supports cuda_ipc, cuda_copy, tcp)
+nixl_backends: [UCX]

@@ -1,0 +1,28 @@
+# Core dependencies for the disaggregated prefill workflow
+
+# LMCache - KV cache management with NIXL transfer support
+lmcache
+
+# vLLM - LLM serving engine (prefiller and decoder instances)
+vllm
+
+# NIXL - NVIDIA Inference Extension Library for high-performance KV transfer
+# Install from: https://github.com/ai-dynamo/nixl
+# nixl
+
+# Proxy server
+fastapi
+uvicorn
+httpx
+
+# ZMQ for coordination signals between prefiller and proxy
+pyzmq
+
+# Serialization for ZMQ messages
+msgspec
+
+# Statistics and logging
+numpy
+
+# Config parsing
+pyyaml

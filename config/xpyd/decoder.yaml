@@ -1,0 +1,18 @@
+# LMCache Decoder Configuration (xP yD - Multi-Instance)
+#
+# Same as 1p1d decoder config. Each decoder instance uses this config
+# and receives KV caches from any of the available prefillers.
+
+local_cpu: False
+
+enable_pd: True
+transfer_channel: "nixl"
+pd_role: "receiver"
+pd_peer_host: "localhost"
+pd_peer_init_port: 7300
+pd_peer_alloc_port: 7400
+
+# NIXL buffer size in bytes (2 GB per decoder)
+pd_buffer_size: 2147483648
+pd_buffer_device: "cuda"
+nixl_backends: [UCX]
